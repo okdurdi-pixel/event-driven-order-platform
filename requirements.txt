@@ -1,0 +1,4 @@
+# Core is stdlib-only; no runtime dependencies.
+# Optional HTTP adapter:
+fastapi>=0.110
+uvicorn>=0.29
