@@ -7,248 +7,472 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0c0d;--surface:#141415;--raised:#1a1a1c;--border:#262628;--text:#f4f4f5;--sub:#a1a1aa;--faint:#71717a;--accent:#e8a33d;--accent-soft:#2a2113;--ok:#4ade80;--bad:#f87171;--radius:8px}
+:root{--accent:#E8A33D;--accent-soft:#fdf6e9}
+nav button.active{color:#92400e}
+.chip.accent{color:#92400e}
+.btn.primary{color:#241703}
+.brand .mark{color:#241703}
+.preset:hover{color:#92400e;border-color:var(--accent)}
+:root{--bg:#fafafa;--surface:#fff;--muted:#f4f4f5;--border:#e4e4e7;--border-strong:#d4d4d8;--text:#18181b;--sub:#52525b;--faint:#a1a1aa;--warn:#b45309;--warn-soft:#fffbeb;--bad:#b91c1c;--bad-soft:#fef2f2;--ok:#15803d;--ok-soft:#f0fdf4;--radius:8px}
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
 .num{font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.shell{display:grid;grid-template-columns:216px 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
 aside{border-right:1px solid var(--border);background:var(--surface);padding:20px 12px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px}
-.brand .mark{width:26px;height:26px;border-radius:6px;background:var(--accent);color:#181207;display:grid;place-items:center}
-.brand b{font-size:15px;letter-spacing:-.02em}
-.brand span{display:block;font-size:11px;color:var(--faint);font-weight:500}
+.brand .mark{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.brand b{font-size:15px;letter-spacing:-.02em;display:block;line-height:1.2}
+.brand span{font-size:11px;color:var(--faint);font-weight:500}
 nav{display:flex;flex-direction:column;gap:2px}
-nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;color:var(--sub);font-weight:500;font-size:13.5px;text-decoration:none}
-nav a:hover{background:var(--raised);color:var(--text)}
-nav a.active{background:var(--accent-soft);color:var(--accent)}
+nav button,nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;color:var(--sub);font-weight:500;font-size:13.5px;background:none;border:0;text-align:left;width:100%}
+nav button:hover,nav a:hover{background:var(--muted);color:var(--text)}
+nav button.active{background:var(--accent-soft);color:var(--accent)}
+nav svg{flex:none}
 .side-foot{margin-top:auto;padding:12px 8px;border-top:1px solid var(--border);font-size:12px;color:var(--sub)}
-.side-foot .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px}
-main{padding:0 32px 48px;max-width:1180px;width:100%;margin:0 auto}
-.topbar{padding:16px 0;border-bottom:1px solid var(--border);margin-bottom:28px}
-.topbar h1{font-size:17px;letter-spacing:-.02em;font-weight:600}
-.topbar p{color:var(--sub);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.kpi label{font-size:12px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
-.kpi .value{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:6px 0 2px}
-.kpi .delta{font-size:12.5px;color:var(--faint)}
-.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-bottom:16px}
-h2{font-size:14px;font-weight:600;letter-spacing:-.01em}
-.card-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
-.card-head span{font-size:12.5px;color:var(--faint)}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
-select,input[type=number]{width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;font-size:13.5px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:5px 0;cursor:pointer}
-.check input{accent-color:var(--accent);width:15px;height:15px}
-.btn{background:var(--accent);color:#181207;border:1px solid var(--accent);padding:8px 16px;border-radius:6px;font-weight:600;font-size:13.5px;width:100%}
-.btn:hover{background:#f0b155}
-.btn-ghost{background:var(--raised);color:var(--text);border:1px solid var(--border);padding:6px 12px;border-radius:6px;font-weight:500;font-size:13px}
-.btn-ghost:hover{border-color:var(--faint)}
-.btn-ghost:disabled{opacity:.45;cursor:not-allowed}
-/* timeline */
-.timeline{list-style:none;position:relative;padding-left:22px}
-.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--border)}
-.timeline li{position:relative;padding:7px 0}
-.timeline li::before{content:"";position:absolute;left:-20px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--faint)}
-.timeline li.ok::before{border-color:var(--ok)}
-.timeline li.comp::before{border-color:var(--accent)}
-.timeline li.fail::before{border-color:var(--bad)}
-.timeline .type{font-weight:600;font-size:13.5px}
-.timeline .meta{font-size:12px;color:var(--faint)}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--border);color:var(--sub)}
-.pill.shipped{color:var(--ok);border-color:#14532d}
-.pill.cancelled{color:var(--bad);border-color:#7f1d1d}
-.pill.placed,.pill.reserved,.pill.paid{color:var(--accent);border-color:#713f12}
+.side-foot .mono{font-size:11.5px}
+main{min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.topbar h1{font-size:16px;letter-spacing:-.02em}
+.topbar .crumb{color:var(--faint);font-size:13px}
+.topbar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--sub)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.pill.warn .dot{background:var(--warn)}
+.pill.bad .dot{background:var(--bad)}
+.content{padding:24px 28px 48px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;max-width:1440px;width:100%;margin:0 auto}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.card-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.card-h h2{font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.card-h .hint{font-size:12px;color:var(--faint)}
+.card-h .spacer{flex:1}
+.card-b{padding:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.stat .label{font-size:11.5px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.stat .value{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.stat .sub{font-size:12px;color:var(--faint)}
+label.f{display:block;font-size:12.5px;font-weight:500;color:var(--sub);margin-bottom:6px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text)}
+textarea{resize:vertical;min-height:64px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:120px}
+.row>.narrow{flex:0 0 auto;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;padding:8px 14px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad);border-color:#fecaca}
+.btn.danger:hover{background:var(--bad-soft)}
+.btn.small{padding:4px 10px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--muted);color:var(--sub)}
+.chip.accent{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.bad{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--faint);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--border)}
-td{padding:9px 12px;border-bottom:1px solid var(--border)}
-tr:last-child td{border-bottom:none}
-tbody tr:hover{background:var(--raised)}
-tbody tr{cursor:pointer}
-.empty{padding:28px;text-align:center;color:var(--faint);font-size:13px}
-.note{font-size:12.5px;color:var(--faint);margin-top:16px}
-.dlq-item{border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:10px;background:var(--bg);font-size:13px}
-@media(max-width:900px){.shell{grid-template-columns:1fr}aside{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:0 16px 40px}}
+th{text-align:left;font-size:11.5px;font-weight:500;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.empty{padding:22px 18px;text-align:center;color:var(--faint);font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}
+.kv dt{color:var(--sub)}
+.kv dd{text-align:right;font-weight:500}
+.switch{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:500;cursor:pointer;padding:7px 0}
+.switch input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--border-strong);position:relative;cursor:pointer;flex:none;transition:background .15s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{left:16px}
+.switch .desc{display:block;font-size:12px;color:var(--faint);font-weight:400}
+.log{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;line-height:1.65;background:#18181b;color:#e4e4e7;border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow-y:auto}
+.log .dim{color:#a1a1aa}.log .good{color:#4ade80}.log .bad{color:#f87171}.log .warn{color:#fbbf24}
+.timeline{list-style:none;padding:0}
+.timeline li{display:flex;gap:12px;position:relative;padding:0 0 18px 0}
+.timeline li::before{content:"";position:absolute;left:7px;top:20px;bottom:0;width:1px;background:var(--border)}
+.timeline li:last-child{padding-bottom:2px}
+.timeline li:last-child::before{display:none}
+.timeline .node{width:15px;height:15px;border-radius:50%;border:2px solid var(--border-strong);background:var(--surface);flex:none;margin-top:2px;z-index:1}
+.timeline li.done .node{background:var(--accent);border-color:var(--accent)}
+.timeline li.fail .node{background:var(--bad);border-color:var(--bad)}
+.timeline li.comp .node{background:var(--warn);border-color:var(--warn)}
+.timeline li.pending{opacity:.45}
+.timeline .t-title{font-weight:500;font-size:13.5px}
+.timeline .t-sub{font-size:12.5px;color:var(--sub)}
+.meter{height:8px;border-radius:999px;background:var(--muted);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.meter.low>i{background:var(--bad)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden}
+.seg button{padding:6px 12px;font-size:13px;font-weight:500;background:var(--surface);border:0;color:var(--sub)}
+.seg button.active{background:var(--accent);color:#fff}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.preset{font-size:12.5px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--sub)}
+.preset:hover{border-color:var(--accent);color:var(--accent)}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{font-size:12.5px;color:var(--sub);background:var(--muted);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+@media(max-width:1100px){.content{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}nav{flex-direction:row;flex-wrap:wrap}.side-foot{display:none}.content{padding:16px}.topbar{padding:12px 16px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
-  <div class="brand">
-    <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5v14M4 12h9M13 5v14M13 12h7"/></svg></span>
-    <div><b>Ledgerline</b><span>Order events</span></div>
-  </div>
-  <nav aria-label="Primary">
-    <a href="#" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Overview</a>
-    <a href="#place"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Place order</a>
-    <a href="#orders"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Orders</a>
-    <a href="#dlq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17.5v.5"/></svg>Dead letters</a>
+  <div class="brand"><span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>Ledgerline</b><span>Order events</span></span></div>
+  <nav aria-label="Sections">
+    <button class="active" data-nav="saga"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.2l4.5 7.3M18 8.2l-4.5 7.3"/></svg>Saga stepper</button>
+    <button data-nav="events"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Event log</button>
+    <button data-nav="projection"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Projection</button>
+    <button data-nav="dlq"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/><path d="M9 21v-8h6v8"/></svg>Dead-letter queue</button>
   </nav>
-  <div class="side-foot"><span class="dot"></span>Simulated broker<br><span style="color:var(--faint)">At-least-once delivery, in-process. The Python core models Kafka/SQS failure modes deterministically.</span></div>
+  <div class="side-foot">Core: Python, stdlib only<br><span class="mono">order_platform/</span> · 30 tests<br>Simulated broker, deterministic.<br>Logic below mirrors the core.</div>
 </aside>
-
 <main>
-  <div class="topbar"><h1>Overview</h1><p>Transactional outbox, saga compensation and idempotent consumers — running in your browser.</p></div>
-
-  <section class="kpis" aria-label="Session metrics">
-    <div class="card kpi"><label>Orders</label><div class="value num" id="k-orders">0</div><div class="delta" id="k-shipped">0 shipped · 0 cancelled</div></div>
-    <div class="card kpi"><label>Events applied</label><div class="value num" id="k-events">0</div><div class="delta">projection consumer</div></div>
-    <div class="card kpi"><label>Duplicates dropped</label><div class="value num" id="k-dupes">0</div><div class="delta">idempotent consumer</div></div>
-    <div class="card kpi"><label>Dead letters</label><div class="value num" id="k-dlq">0</div><div class="delta">after 3 attempts</div></div>
-  </section>
-
-  <div class="grid">
-    <section class="card" id="place">
-      <div class="card-head"><h2>Place order</h2><span>writes order + outbox atomically</span></div>
-      <form id="order-form">
-        <div class="field"><label for="sku">Item</label>
-          <select id="sku"><option value="sku-book">sku-book — stock <span data-stock="sku-book">10</span></option><option value="sku-mug">sku-mug — stock <span data-stock="sku-mug">5</span></option></select></div>
-        <div class="row2">
-          <div class="field"><label for="qty">Quantity</label><input type="number" id="qty" value="1" min="1" max="20"></div>
-          <div class="field"><label for="amount">Amount (cents)</label><input type="number" id="amount" value="4999" min="1" step="1"></div>
-        </div>
-        <fieldset style="border:none;padding:4px 0 12px">
-          <legend style="font-size:13px;font-weight:500;margin-bottom:4px">Inject failures</legend>
-          <label class="check"><input type="checkbox" id="decline"> Payment declines (saga releases inventory)</label>
-          <label class="check"><input type="checkbox" id="shipfail"> Carrier rejects shipment (refund, then release)</label>
-          <label class="check"><input type="checkbox" id="dupes"> Duplicate delivery ×2 (at-least-once)</label>
-          <label class="check"><input type="checkbox" id="shuffle"> Out-of-order delivery (consumer buffers)</label>
-        </fieldset>
-        <button class="btn" type="submit">Place order</button>
-      </form>
-      <p class="note">Stock now: <span class="mono" id="stock-line">sku-book 10 · sku-mug 5</span>. Order more than stock to see the reservation fail with no compensation needed.</p>
-    </section>
-
-    <section class="card" aria-label="Event timeline">
-      <div class="card-head"><h2 id="timeline-title">Event timeline</h2><span id="timeline-sub">select an order</span></div>
-      <div id="timeline-wrap"><div class="empty">No order selected. Place one, or click a row below.</div></div>
-    </section>
+  <div class="topbar">
+    <span class="crumb">Orders /</span><h1>Saga &amp; failure injection</h1>
+    <span class="spacer"></span>
+    <span class="pill" id="lag-pill"><span class="dot"></span><span id="lag-text">total lag 0</span></span>
+    <button class="btn small" id="reset">Reset state</button>
   </div>
+  <div class="content">
+    <div class="col">
+      <section class="stats" aria-label="Key metrics">
+        <div class="stat"><div class="label">Orders</div><div class="value num" id="st-orders">0</div><div class="sub" id="st-orders-sub">0 shipped · 0 cancelled</div></div>
+        <div class="stat"><div class="label">Events published</div><div class="value num" id="st-events">0</div><div class="sub">at-least-once broker</div></div>
+        <div class="stat"><div class="label">Duplicates dropped</div><div class="value num" id="st-dupes">0</div><div class="sub">absorbed by dedupe</div></div>
+        <div class="stat"><div class="label">DLQ depth</div><div class="value num" id="st-dlq">0</div><div class="sub">awaiting replay</div></div>
+      </section>
 
-  <section class="card" id="orders" style="margin-bottom:16px;padding:8px 8px 4px">
-    <div class="card-head" style="padding:12px 12px 0"><h2>Orders</h2><span>read model built from events</span></div>
-    <table>
-      <thead><tr><th>Order</th><th>Item</th><th>Amount</th><th>Status</th><th>Events</th><th>Compensated</th></tr></thead>
-      <tbody id="order-rows"><tr><td colspan="6"><div class="empty">No orders yet.</div></td></tr></tbody>
-    </table>
-  </section>
+      <section class="card" id="saga">
+        <div class="card-h"><h2>Place an order</h2><span class="hint">outbox → relay → broker → saga → projection</span></div>
+        <div class="card-b">
+          <div class="row">
+            <div><label class="f" for="sku">Item</label>
+              <select id="sku"><option value="sku-book">sku-book — $49.99</option><option value="sku-mug">sku-mug — $19.99</option><option value="sku-rare">sku-rare — $99.99 (stock 0)</option></select></div>
+            <div><label class="f" for="qty">Quantity</label>
+              <input type="number" id="qty" value="1" min="1" max="9"></div>
+            <div class="narrow"><button class="btn primary" id="place">Place order</button></div>
+            <div class="narrow"><button class="btn" id="place-step">Place + step through</button></div>
+          </div>
+          <div style="margin-top:10px">
+            <label class="switch"><input type="checkbox" id="fail-payment"> <span>Decline payment<span class="desc">Saga must release the inventory reservation.</span></span></label>
+            <label class="switch"><input type="checkbox" id="fail-shipping"> <span>Carrier rejects shipment<span class="desc">After payment: refund first, then release — reverse order.</span></span></label>
+            <label class="switch"><input type="checkbox" id="dup"> <span>Duplicate delivery (broker ×2)<span class="desc">Every event delivered twice; dedupe + idempotent domain ops absorb it.</span></span></label>
+            <label class="switch"><input type="checkbox" id="shuffle"> <span>Out-of-order delivery (shuffled)<span class="desc">Projection buffers early events until predecessors arrive.</span></span></label>
+            <label class="switch"><input type="checkbox" id="poison"> <span>Poison consumer<span class="desc">Projection handler throws; bounded redelivery (3) then dead-letter.</span></span></label>
+          </div>
+          <div id="stepper" aria-live="polite"></div>
+        </div>
+      </section>
 
-  <section class="card" id="dlq">
-    <div class="card-head"><h2>Dead-letter queue</h2>
-      <div style="display:flex;gap:8px">
-        <button class="btn-ghost" id="poison">Send poison message</button>
-        <button class="btn-ghost" id="replay" disabled>Replay dead letters</button>
-      </div>
+      <section class="card" id="events">
+        <div class="card-h"><h2>Event log</h2><span class="hint">per-aggregate sequence, gapless at source</span><span class="spacer"></span>
+          <button class="btn small" id="clear-log">Clear</button></div>
+        <div id="events-wrap"><div class="empty">No events yet. Place an order.</div></div>
+      </section>
+
+      <section class="card" id="projection">
+        <div class="card-h"><h2>Projection (read model)</h2><span class="hint">built only from the event stream</span></div>
+        <div id="projection-wrap"><div class="empty">No orders projected yet.</div></div>
+      </section>
     </div>
-    <div id="dlq-list"><div class="empty">Queue is empty. A poison message fails its consumer 3 times, then lands here instead of blocking the topic.</div></div>
-  </section>
-  <p class="note">Demo UI for the <span class="mono">event-driven-order-platform</span> repository. Saga steps, compensation order, dedupe and sequencing mirror the Python core.</p>
+
+    <div class="col">
+      <section class="card">
+        <div class="card-h"><h2>Saga timeline</h2><span class="spacer"></span><span class="chip" id="saga-order">no order</span></div>
+        <div class="card-b" id="timeline"><div class="empty">Place an order to see its saga.</div></div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>Domain state</h2><span class="hint">inventory · payments</span></div>
+        <div class="card-b" id="domain"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-h"><h2>Consumer lag</h2><span class="hint">platform.metrics()</span></div>
+        <div class="card-b"><div class="log" id="laglog"></div></div>
+      </section>
+
+      <section class="card" id="dlq">
+        <div class="card-h"><h2>Dead-letter queue</h2><span class="spacer"></span><span class="chip" id="dlq-count">0 letters</span></div>
+        <div id="dlq-wrap"><div class="empty">DLQ is empty. Enable the poison consumer and place an order.</div></div>
+        <div class="card-b" style="padding-top:6px"><p class="note">Replay re-queues the event with its original id — consumers that already applied it drop the replay. In the core this is <span class="mono">order_platform.cli dlq replay</span> against the SQLite store.</p></div>
+      </section>
+    </div>
+  </div>
 </main>
 </div>
-
 <script>
 "use strict";
-const state={stock:{"sku-book":10,"sku-mug":5},orders:[],seq:0,eventsApplied:0,dupesDropped:0,dlq:[],consumerFixed:false};
-const $=id=>document.getElementById(id);
-const money=c=>"$"+(c/100).toFixed(2);
-
-function runSaga(order){
- const events=[];let seq=0;
- const emit=(type,kind,meta)=>events.push({type,kind,meta,sequence:++seq});
- emit("OrderPlaced","ok",`${order.sku} × ${order.qty} · ${money(order.amount)}`);
- const done=[];
- if(state.stock[order.sku]<order.qty){
-  emit("InventoryReservationFailed","fail",`need ${order.qty}, have ${state.stock[order.sku]}`);
-  emit("OrderCancelled","fail","insufficient stock");
-  return{status:"cancelled",events,compensated:[],reason:"insufficient stock"};}
- state.stock[order.sku]-=order.qty;done.push("reserve");
- emit("InventoryReserved","ok",`${order.sku} stock now ${state.stock[order.sku]}`);
- if(order.decline){
-  emit("PaymentFailed","fail","card declined");
-  state.stock[order.sku]+=order.qty;
-  emit("InventoryReleased","comp","compensation for reserve");
-  emit("OrderCancelled","fail","payment declined");
-  return{status:"cancelled",events,compensated:["release_inventory"],reason:"payment declined"};}
- done.push("charge");
- emit("PaymentCharged","ok",money(order.amount));
- if(order.shipfail){
-  emit("PaymentRefunded","comp","compensation for charge");
-  state.stock[order.sku]+=order.qty;
-  emit("InventoryReleased","comp","compensation for reserve");
-  emit("OrderCancelled","fail","carrier rejected shipment");
-  return{status:"cancelled",events,compensated:["refund","release_inventory"],reason:"carrier rejected shipment"};}
- emit("OrderShipped","ok","handed to carrier");
- return{status:"shipped",events,compensated:[],reason:null};
+/* Mirrors order_platform/: saga.py, idempotency.py, broker.py, metrics.py */
+const PRICES={"sku-book":4999,"sku-mug":1999,"sku-rare":9999};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let state,stepQueue=[];
+function reset(){
+ state={seq:0,orders:{},projection:{},events:[],dlq:[],
+  stock:{"sku-book":3,"sku-mug":2,"sku-rare":0},
+  reservations:{},charges:{},refunds:new Set(),
+  published:0,delivered:0,redelivered:0,deadLettered:0,dupes:0,
+  bufferedTotal:0,processed:new Set(),nextSeq:{},buffer:{},lastOrder:null};
+ stepQueue=[];render();
+ document.getElementById("stepper").innerHTML="";
+ document.getElementById("timeline").innerHTML='<div class="empty">Place an order to see its saga.</div>';
+ document.getElementById("saga-order").textContent="no order";
 }
-
-function deliver(order,result){
- /* Projection consumer: dedupe by event id, buffer out-of-order. */
- let wire=result.events.map((e,i)=>({...e,id:order.id+":"+e.sequence}));
- if(order.dupes)wire=wire.flatMap(e=>[e,e]);
- if(order.shuffle)wire=[...wire].reverse();
- const processed=new Set();let next=1;const buffer=new Map();const applied=[];
- const apply=e=>{processed.add(e.id);applied.push(e);next=e.sequence+1;state.eventsApplied++};
- for(const e of wire){
-  if(processed.has(e.id)||e.sequence<next){state.dupesDropped++;continue}
-  if(e.sequence>next){if(buffer.has(e.sequence))state.dupesDropped++;else buffer.set(e.sequence,e);continue}
-  apply(e);
-  while(buffer.has(next)){const b=buffer.get(next);buffer.delete(next);
-   if(processed.has(b.id)){next++;continue}apply(b)}}
- order.applied=applied;
+function emit(order,type,payload={}){
+ order.seq++;
+ const ev={type,aggregate:order.id,sequence:order.seq,payload,
+  id:Math.random().toString(16).slice(2,14)};
+ order.events.push(ev);return ev;
 }
-
-function render(selected){
- const shipped=state.orders.filter(o=>o.result.status==="shipped").length;
- $("k-orders").textContent=state.orders.length;
- $("k-shipped").textContent=`${shipped} shipped · ${state.orders.length-shipped} cancelled`;
- $("k-events").textContent=state.eventsApplied;
- $("k-dupes").textContent=state.dupesDropped;
- $("k-dlq").textContent=state.dlq.length;
- $("stock-line").textContent=`sku-book ${state.stock["sku-book"]} · sku-mug ${state.stock["sku-mug"]}`;
- $("order-rows").innerHTML=state.orders.length?state.orders.map(o=>
-  `<tr data-id="${o.id}" tabindex="0" aria-label="Show timeline for ${o.id}"><td class="mono">${o.id}</td><td>${o.sku} × ${o.qty}</td><td class="num">${money(o.amount)}</td><td><span class="pill ${o.result.status}">${o.result.status}</span></td><td class="num">${o.applied.length} applied</td><td>${o.result.compensated.join(", ")||"—"}</td></tr>`).join("")
-  :`<tr><td colspan="6"><div class="empty">No orders yet.</div></td></tr>`;
- document.querySelectorAll("#order-rows tr[data-id]").forEach(tr=>{
-  const show=()=>render(state.orders.find(o=>o.id===tr.dataset.id));
-  tr.addEventListener("click",show);
-  tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show()}});});
- if(selected){
-  $("timeline-title").textContent="Event timeline — "+selected.id;
-  $("timeline-sub").textContent=selected.result.reason||selected.result.status;
-  $("timeline-wrap").innerHTML=`<ol class="timeline">${selected.applied.map(e=>
-   `<li class="${e.kind}"><span class="type">${e.type}</span> <span class="meta mono">seq ${e.sequence}</span><div class="meta">${e.meta}</div></li>`).join("")}</ol>`;}
- $("dlq-list").innerHTML=state.dlq.length?state.dlq.map(d=>
-  `<div class="dlq-item"><span class="mono">${d.id}</span> · ${d.type}<div style="color:var(--faint);font-size:12.5px">${d.attempts} attempts · last error: ${d.error}</div></div>`).join("")
-  :`<div class="empty">Queue is empty. A poison message fails its consumer 3 times, then lands here instead of blocking the topic.</div>`;
- $("replay").disabled=!state.dlq.length;
+/* Saga execution — same steps/compensations as OrderSaga.execute */
+function runSaga(order,opts){
+ const steps=[];const completed=[];
+ const push=(title,sub,kind)=>steps.push({title,sub,kind});
+ emit(order,"OrderPlaced",{items:order.items,amount_cents:order.amount});
+ push("OrderPlaced","order + outbox row committed atomically","done");
+ const sku=Object.keys(order.items)[0],qty=order.items[sku];
+ if(state.stock[sku]<qty){
+  emit(order,"InventoryReservationFailed",{reason:`${sku}: need ${qty}, have ${state.stock[sku]}`});
+  push("InventoryReservationFailed",`${sku}: need ${qty}, have ${state.stock[sku]}`,"fail");
+  order.status="cancelled";order.reason="insufficient stock";
+  emit(order,"OrderCancelled",{reason:order.reason});
+  push("OrderCancelled","nothing to compensate","comp");
+  return steps;
+ }
+ state.stock[sku]-=qty;state.reservations[order.id]=order.items;completed.push("reserve");
+ emit(order,"InventoryReserved",{items:order.items});
+ push("InventoryReserved",`${qty} × ${sku} reserved (idempotent by order id)`,"done");
+ if(opts.failPayment){
+  emit(order,"PaymentFailed",{reason:`card declined for ${order.id}`});
+  push("PaymentFailed",`card declined for ${order.id}`,"fail");
+  compensate(order,completed,steps,"card declined");
+  return steps;
+ }
+ if(!(order.id in state.charges))state.charges[order.id]=order.amount;
+ completed.push("charge");
+ emit(order,"PaymentCharged",{amount_cents:order.amount});
+ push("PaymentCharged",`${order.amount} cents (idempotency key = order id)`,"done");
+ if(opts.failShipping){
+  push("Shipment rejected","carrier rejected shipment","fail");
+  compensate(order,completed,steps,"carrier rejected shipment");
+  return steps;
+ }
+ order.status="shipped";
+ emit(order,"OrderShipped",{});
+ push("OrderShipped","saga complete","done");
+ return steps;
 }
+function compensate(order,completed,steps,reason){
+ order.reason=reason;order.compensated=[];
+ for(const step of [...completed].reverse()){
+  if(step==="charge"&&order.id in state.charges&&!state.refunds.has(order.id)){
+   state.refunds.add(order.id);order.compensated.push("refund");
+   emit(order,"PaymentRefunded",{amount_cents:order.amount});
+   steps.push({title:"PaymentRefunded",sub:"compensation: refund (idempotent)",kind:"comp"});
+  }
+  if(step==="reserve"&&state.reservations[order.id]){
+   const items=state.reservations[order.id];delete state.reservations[order.id];
+   Object.entries(items).forEach(([sku,q])=>state.stock[sku]+=q);
+   order.compensated.push("release_inventory");
+   emit(order,"InventoryReleased",{items});
+   steps.push({title:"InventoryReleased",sub:"compensation: release reservation",kind:"comp"});
+  }
+ }
+ order.status="cancelled";
+ emit(order,"OrderCancelled",{reason});
+ steps.push({title:"OrderCancelled",sub:`compensated: [${order.compensated.join(", ")}]` ,kind:"comp"});
+}
+/* Broker + idempotent projection consumer */
+function deliver(events,opts){
+ let batch=[...events];
+ if(opts.dup)batch=batch.flatMap(e=>[e,e]);
+ if(opts.shuffle){ /* deterministic shuffle */
+  batch=batch.map((e,i)=>[((i*2654435761)>>>0)%97,e]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+ state.published+=events.length;
+ batch.forEach(ev=>deliverOne(ev,opts));
+}
+function deliverOne(ev,opts){
+ let attempts=0;
+ while(true){
+  attempts++;
+  try{
+   if(opts.poison&&ev.type==="OrderPlaced")throw new Error("downstream unavailable");
+   applyToProjection(ev);
+   state.delivered++;return;
+  }catch(err){
+   if(attempts>=3){
+    state.deadLettered++;
+    state.dlq.push({event:ev,attempts,error:`RuntimeError: ${err.message}`});
+    return;
+   }
+   state.redelivered++;
+  }
+ }
+}
+function applyToProjection(ev){
+ if(state.processed.has(ev.id)){state.dupes++;return}
+ const expected=state.nextSeq[ev.aggregate]||1;
+ if(ev.sequence>expected){
+  const buf=state.buffer[ev.aggregate]||(state.buffer[ev.aggregate]={});
+  if(buf[ev.sequence]){state.dupes++;return}
+  buf[ev.sequence]=ev;state.bufferedTotal++;return;
+ }
+ if(ev.sequence<expected){state.dupes++;return}
+ applyOne(ev);
+ const buf=state.buffer[ev.aggregate]||{};
+ while(buf[state.nextSeq[ev.aggregate]]){
+  const nxt=buf[state.nextSeq[ev.aggregate]];
+  delete buf[state.nextSeq[ev.aggregate]];
+  if(state.processed.has(nxt.id)){state.nextSeq[ev.aggregate]++;continue}
+  applyOne(nxt);
+ }
+}
+const STATUS={OrderPlaced:"placed",InventoryReserved:"reserved",PaymentCharged:"paid",
+ OrderShipped:"shipped",OrderCancelled:"cancelled"};
+function applyOne(ev){
+ state.processed.add(ev.id);
+ state.nextSeq[ev.aggregate]=ev.sequence+1;
+ const view=state.projection[ev.aggregate]||
+  (state.projection[ev.aggregate]={status:"unknown",history:[]});
+ view.history.push(ev.type);
+ if(STATUS[ev.type])view.status=STATUS[ev.type];
+}
+function bufferedCount(){return Object.values(state.buffer)
+ .reduce((n,b)=>n+Object.keys(b).length,0)}
 
-$("order-form").addEventListener("submit",e=>{
- e.preventDefault();
- const order={id:"order-"+(++state.seq),sku:$("sku").value,
-  qty:Math.max(1,parseInt($("qty").value)||1),
-  amount:Math.max(1,parseInt($("amount").value)||1),
-  decline:$("decline").checked,shipfail:$("shipfail").checked,
-  dupes:$("dupes").checked,shuffle:$("shuffle").checked};
- order.result=runSaga(order);
- deliver(order,order.result);
- state.orders.unshift(order);
- render(order);
-});
-$("poison").addEventListener("click",()=>{
- state.dlq.push({id:"msg-"+Math.random().toString(16).slice(2,8),
-  type:"OrderPlaced",attempts:3,error:"RuntimeError: downstream unavailable"});
- render(state.orders[0]);});
-$("replay").addEventListener("click",()=>{
- const n=state.dlq.length;state.dlq=[];state.eventsApplied+=n;
- render(state.orders[0]);
- $("dlq-list").innerHTML=`<div class="empty">Replayed ${n} dead letter${n===1?"":"s"} after fixing the consumer. Queue is empty.</div>`;});
-render(null);
+function place(stepThrough){
+ const sku=document.getElementById("sku").value;
+ const qty=Math.max(1,parseInt(document.getElementById("qty").value)||1);
+ const opts={failPayment:document.getElementById("fail-payment").checked,
+  failShipping:document.getElementById("fail-shipping").checked,
+  dup:document.getElementById("dup").checked,
+  shuffle:document.getElementById("shuffle").checked,
+  poison:document.getElementById("poison").checked};
+ state.seq++;
+ const order={id:`order-${state.seq}`,items:{[sku]:qty},
+  amount:PRICES[sku]*qty,seq:0,events:[],status:"placed",compensated:[]};
+ state.orders[order.id]=order;state.lastOrder=order;
+ const steps=runSaga(order,opts);
+ state.events.push(...order.events);
+ if(stepThrough){
+  stepQueue=steps.map((s,i)=>({step:s,idx:i,total:steps.length,order,opts,
+   delivered:i===steps.length-1}));
+  showStepper(0);
+  renderTimeline(order,steps,0);
+ }else{
+  deliver(order.events,opts);
+  document.getElementById("stepper").innerHTML=
+   `<div class="note" style="margin-top:14px"><b>${order.id}</b> → <span class="chip ${order.status==="shipped"?"ok":"warn"}">${order.status}</span>
+    <span class="mono" style="font-size:12px">${order.events.map(e=>e.type).join(" → ")}</span></div>`;
+  renderTimeline(order,steps,steps.length);
+ }
+ render();
+}
+function showStepper(shown){
+ const el=document.getElementById("stepper");
+ if(!stepQueue.length){el.innerHTML="";return}
+ const {order,opts,total}=stepQueue[0];
+ el.innerHTML=`<div class="note" style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+  <span><b>${order.id}</b> saga step <span class="num">${shown} / ${total}</span></span>
+  <button class="btn small primary" id="step-next" ${shown>=total?"disabled":""}>Next step</button>
+  <button class="btn small" id="step-all" ${shown>=total?"disabled":""}>Run to completion</button>
+  <span style="color:var(--faint);font-size:12px">Events deliver to the projection at the end; watch buffering/dedupe in the log.</span></div>`;
+ const advance=n=>{
+  const next=Math.min(total,shown+n);
+  renderTimeline(order,stepQueue.map(q=>q.step),next);
+  if(next>=total&&stepQueue.length){deliver(order.events,opts);stepQueue=[];render()}
+  showStepper(next);renderStats();
+ };
+ const nb=document.getElementById("step-next"),ab=document.getElementById("step-all");
+ if(nb)nb.onclick=()=>advance(1);
+ if(ab)ab.onclick=()=>advance(total);
+}
+function renderTimeline(order,steps,shown){
+ document.getElementById("saga-order").textContent=order.id;
+ document.getElementById("timeline").innerHTML=
+  `<ol class="timeline">${steps.map((s,i)=>
+   `<li class="${i<shown?s.kind:"pending"}"><span class="node"></span>
+     <span><span class="t-title mono" style="font-size:13px">${esc(s.title)}</span>
+     <span class="t-sub" style="display:block">${esc(s.sub)}</span></span></li>`).join("")}</ol>`;
+}
+function renderStats(){
+ const orders=Object.values(state.orders);
+ document.getElementById("st-orders").textContent=orders.length;
+ document.getElementById("st-orders-sub").textContent=
+  `${orders.filter(o=>o.status==="shipped").length} shipped · ${orders.filter(o=>o.status==="cancelled").length} cancelled`;
+ document.getElementById("st-events").textContent=state.published;
+ document.getElementById("st-dupes").textContent=state.dupes;
+ document.getElementById("st-dlq").textContent=state.dlq.length;
+ const lag=bufferedCount();
+ document.getElementById("lag-pill").className="pill"+(lag||state.dlq.length?" warn":"");
+ document.getElementById("lag-text").textContent=
+  `total lag ${lag} · dlq ${state.dlq.length}`;
+}
+function render(){
+ renderStats();
+ document.getElementById("events-wrap").innerHTML=state.events.length?
+  `<table><thead><tr><th>Aggregate</th><th class="r">Seq</th><th>Event</th><th>Payload</th></tr></thead><tbody>${
+   state.events.slice(-30).map(e=>`<tr><td class="mono">${e.aggregate}</td><td class="r num">${e.sequence}</td>
+    <td class="mono" style="font-size:12.5px">${e.type}</td>
+    <td class="mono" style="font-size:11.5px;color:var(--sub)">${esc(JSON.stringify(e.payload))}</td></tr>`).join("")}</tbody></table>`
+  :'<div class="empty">No events yet. Place an order.</div>';
+ const proj=Object.entries(state.projection);
+ document.getElementById("projection-wrap").innerHTML=proj.length?
+  `<table><thead><tr><th>Order</th><th>Status</th><th>History</th></tr></thead><tbody>${
+   proj.map(([id,v])=>`<tr><td class="mono">${id}</td>
+    <td><span class="chip ${v.status==="shipped"?"ok":v.status==="cancelled"?"warn":"accent"}">${v.status}</span></td>
+    <td class="mono" style="font-size:11.5px;color:var(--sub)">${v.history.join(" → ")}</td></tr>`).join("")}</tbody></table>`
+  :'<div class="empty">No orders projected yet.</div>';
+ document.getElementById("domain").innerHTML=`<dl class="kv">
+  ${Object.entries(state.stock).map(([sku,n])=>`<dt class="mono">${sku}</dt><dd class="num">${n} in stock</dd>`).join("")}
+  <dt>Active reservations</dt><dd class="num">${Object.keys(state.reservations).length}</dd>
+  <dt>Charges</dt><dd class="mono" style="font-size:12px">${Object.entries(state.charges).map(([k,v])=>`${k}:${v}¢`).join(" ")||"none"}</dd>
+  <dt>Refunds</dt><dd class="mono" style="font-size:12px">${[...state.refunds].join(" ")||"none"}</dd></dl>`;
+ document.getElementById("laglog").innerHTML=
+`ledgerline_outbox_depth <span class="good">0</span>
+ledgerline_broker_pending <span class="good">0</span>
+ledgerline_dlq_depth ${state.dlq.length}
+ledgerline_events_total{outcome="published"} ${state.published}
+ledgerline_events_total{outcome="delivered"} ${state.delivered}
+ledgerline_events_total{outcome="redelivered"} ${state.redelivered}
+ledgerline_events_total{outcome="dead_lettered"} ${state.deadLettered}
+ledgerline_consumer_buffered{consumer="order-projection"} ${bufferedCount()}
+<span class="dim"># buffered_total=${state.bufferedTotal} duplicates_dropped=${state.dupes}</span>`;
+ document.getElementById("dlq-count").textContent=`${state.dlq.length} letters`;
+ document.getElementById("dlq-wrap").innerHTML=state.dlq.length?
+  `<table><thead><tr><th>Event</th><th class="r">Attempts</th><th>Last error</th><th></th></tr></thead><tbody>${
+   state.dlq.map((d,i)=>`<tr><td class="mono" style="font-size:12px">${d.event.type}<div style="color:var(--faint)">${d.event.aggregate} seq ${d.event.sequence}</div></td>
+    <td class="r num">${d.attempts}</td><td class="mono" style="font-size:11.5px;color:var(--bad)">${esc(d.error)}</td>
+    <td class="r"><button class="btn small" data-replay="${i}">Replay</button></td></tr>`).join("")}</tbody></table>`
+  :'<div class="empty">DLQ is empty. Enable the poison consumer and place an order.</div>';
+ document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>{
+  const [letter]=state.dlq.splice(+b.dataset.replay,1);
+  /* Replay with the consumer fixed: poison toggle no longer applies. */
+  deliverOne(letter.event,{poison:false});
+  /* Deliver any later events still buffered behind it. */
+  const order=state.orders[letter.event.aggregate];
+  if(order)order.events.filter(e=>e.sequence>letter.event.sequence)
+   .forEach(e=>{if(!state.processed.has(e.id))applyToProjection(e)});
+  render()});
+}
+document.getElementById("place").onclick=()=>place(false);
+document.getElementById("place-step").onclick=()=>place(true);
+document.getElementById("reset").onclick=reset;
+document.getElementById("clear-log").onclick=()=>{state.events=[];render()};
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-nav]").forEach(x=>x.classList.toggle("active",x===b));
+ document.getElementById(b.dataset.nav).scrollIntoView({behavior:"smooth",block:"start"})});
+reset();
 </script>
+
 </body>
 </html>

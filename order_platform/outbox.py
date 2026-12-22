@@ -57,6 +57,9 @@ class Store:
         with self._lock:
             return [r for r in self.outbox if not r.published]
 
+    def outbox_depth(self) -> int:
+        return len(self.unpublished())
+
 
 class _Transaction:
     def __init__(self, orders: dict, outbox: list):
@@ -91,5 +94,9 @@ class OutboxRelay:
             published += 1
             if crash_after_publish:
                 raise RuntimeError("simulated relay crash after publish")
-            row.published = True
+            mark = getattr(self.store, "mark_published", None)
+            if mark is not None:
+                mark(row)
+            else:
+                row.published = True
         return published

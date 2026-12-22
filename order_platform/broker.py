@@ -45,6 +45,7 @@ class Broker:
     _queue: deque[tuple[str, Event]] = field(default_factory=deque)
     _lock: threading.Lock = field(default_factory=threading.Lock)
     dead_letters: list[DeadLetter] = field(default_factory=list)
+    on_dead_letter: Callable[[str, Event, int, str], None] | None = None
     stats: BrokerStats = field(default_factory=BrokerStats)
 
     def subscribe(self, topic: str, name: str, handler: Handler) -> None:
@@ -88,6 +89,9 @@ class Broker:
                             event=event, topic=topic, attempts=attempts,
                             last_error=f"{type(exc).__name__}: {exc}"))
                         self.stats.dead_lettered += 1
+                        if self.on_dead_letter is not None:
+                            self.on_dead_letter(topic, event, attempts,
+                                                f"{type(exc).__name__}: {exc}")
                         break
                     self.stats.redelivered += 1
 

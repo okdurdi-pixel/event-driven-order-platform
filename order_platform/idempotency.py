@@ -18,6 +18,7 @@ transaction as the handler's state change.
 from __future__ import annotations
 
 import threading
+import time
 from collections import defaultdict
 from typing import Callable
 
@@ -37,6 +38,7 @@ class IdempotentConsumer:
         self.applied: list[Event] = []
         self.duplicates_dropped = 0
         self.buffered_total = 0
+        self.buffered_at: dict[str, float] = {}  # event_id -> wall time
 
     def __call__(self, event: Event) -> None:
         with self._lock:
@@ -49,6 +51,7 @@ class IdempotentConsumer:
                     if event.sequence not in self._buffer[event.aggregate_id]:
                         self._buffer[event.aggregate_id][event.sequence] = event
                         self.buffered_total += 1
+                        self.buffered_at[event.event_id] = time.time()
                     else:
                         self.duplicates_dropped += 1
                     return
@@ -73,6 +76,7 @@ class IdempotentConsumer:
         buffer = self._buffer[aggregate_id]
         while self._next_sequence[aggregate_id] in buffer:
             nxt = buffer.pop(self._next_sequence[aggregate_id])
+            self.buffered_at.pop(nxt.event_id, None)
             if nxt.event_id in self._processed_ids:
                 self._next_sequence[aggregate_id] += 1
                 continue

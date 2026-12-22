@@ -14,6 +14,7 @@ from .broker import Broker
 from .domain import Inventory, Payments
 from .events import Event
 from .idempotency import IdempotentConsumer
+from .metrics import PipelineMetrics, consumer_lag
 from .outbox import OutboxRelay, Store
 from .saga import OrderSaga, SagaResult
 
@@ -23,8 +24,11 @@ TOPIC = "orders"
 class OrderPlatform:
     def __init__(self, inventory: Inventory | None = None,
                  payments: Payments | None = None, broker: Broker | None = None,
-                 fail_shipping_for: set[str] | None = None):
-        self.store = Store()
+                 fail_shipping_for: set[str] | None = None,
+                 store=None):
+        # store: in-memory Store by default; pass SqliteStore(path) for
+        # durability (orders + outbox + event store + persisted DLQ).
+        self.store = store or Store()
         self.broker = broker or Broker()
         self.relay = OutboxRelay(self.store, self.broker)
         self.inventory = inventory or Inventory(stock={"sku-book": 10, "sku-mug": 5})
@@ -36,6 +40,9 @@ class OrderPlatform:
         self.saga_consumer = IdempotentConsumer("order-saga", self._on_order_placed)
         self.projection_consumer = IdempotentConsumer(
             "order-projection", self._on_event, enforce_order=True)
+        record_dlq = getattr(self.store, "record_dead_letter", None)
+        if record_dlq is not None and self.broker.on_dead_letter is None:
+            self.broker.on_dead_letter = record_dlq
         self.broker.subscribe(TOPIC, "order-saga", self._route_saga)
         self.broker.subscribe(TOPIC, "order-projection", self.projection_consumer)
 
@@ -59,6 +66,22 @@ class OrderPlatform:
             self.broker.drain()
             if published == 0 and self.broker.pending() == 0:
                 break
+
+    def metrics(self) -> PipelineMetrics:
+        """Lag snapshot: outbox depth, broker pending, consumer buffers."""
+        dlq_depth = (len(self.store.dead_letters())
+                     if hasattr(self.store, "dead_letters")
+                     else len(self.broker.dead_letters))
+        return PipelineMetrics(
+            outbox_depth=self.store.outbox_depth(),
+            broker_pending=self.broker.pending(),
+            published=self.broker.stats.published,
+            delivered=self.broker.stats.delivered,
+            redelivered=self.broker.stats.redelivered,
+            dead_lettered=self.broker.stats.dead_lettered,
+            dlq_depth=dlq_depth,
+            consumers=(consumer_lag(self.saga_consumer),
+                       consumer_lag(self.projection_consumer)))
 
     # -- consumers ------------------------------------------------------
     def _route_saga(self, event: Event) -> None:

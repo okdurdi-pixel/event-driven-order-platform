@@ -1,4 +1,4 @@
-.PHONY: test demo lint web
+.PHONY: test demo lint web benchmark
 
 test:
 	python3 -m unittest discover -s tests -v
@@ -11,3 +11,6 @@ lint:
 
 web:
 	python3 -m http.server 8080 --directory web
+
+benchmark:
+	python3 scripts/benchmark.py
